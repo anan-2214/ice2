@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>拼贴小网站</title>
+<title>像素拼贴小网站 ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Press+Start+2P&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
@@ -203,6 +203,36 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;}
   }
+
+  /* ===== 浅粉像素少女风升级 ===== */
+  :root{--bg:#fff0f6;--bg2:#ffe3ef;--panel:#fff9fc;--panel2:#fff0f6;--ink:#4a1030;--muted:#9a5a7d;--pink:#ff7eb6;--hot:#ff4f9a;--deep:#c94f8a;--lav:#c9a7eb;--cream:#fff6ea;--line:#ffb9d6;--shadow:6px 6px 0 rgba(255,126,182,.35);}
+  body{background:#fff0f6;background-image:linear-gradient(rgba(255,126,182,.14) 2px,transparent 2px),linear-gradient(90deg,rgba(255,126,182,.14) 2px,transparent 2px);background-size:24px 24px;}
+  .checker{height:16px;background:repeating-conic-gradient(#4a1030 0% 25%,#ffb9d6 0% 50%) 0 0/32px 32px;image-rendering:pixelated;}
+  .hello h1{font-family:"Press Start 2P","ZCOOL QingKe HuangYou",sans-serif;font-size:clamp(18px,4vw,28px);color:#4a1030;text-shadow:3px 3px 0 #ffb9d6;}
+  .panel,.controls,.board-shell{border-radius:8px;border:3px solid #4a1030;box-shadow:6px 6px 0 rgba(255,79,154,.35);background:#fff9fc;}
+  .board-shell{background:#ffe3ef;}
+  .board-shell::before{border:2px dashed rgba(255,79,154,.5);border-radius:4px;}
+  .board{border-radius:4px;image-rendering:pixelated;}
+  .btn,.chip,.tabs,.tabs button,.drop,.sticker-btn,.bg-btn,.text-input{border-radius:6px;}
+  .btn{border:3px solid #4a1030;background:#fff;box-shadow:3px 3px 0 #ffb9d6;}
+  .btn:hover{background:#ffe3ef;}
+  .btn.primary{background:#ff4f9a;border-color:#4a1030;box-shadow:3px 3px 0 #4a1030;}
+  .btn.ghost-dark{background:#fff;}
+  .tabs{background:#ffe3ef;border:2px solid #ffb9d6;}
+  .tabs button{color:#9a5a7d;}
+  .tabs button.on{background:#ff4f9a;box-shadow:2px 2px 0 #4a1030;}
+  .chip{background:#fff;border:2px solid #ffb9d6;color:#4a1030;}
+  .chip.on{background:#ffb9d6;border-color:#4a1030;color:#4a1030;}
+  .drop{border:3px dashed #ff7eb6;background:rgba(255,126,182,.12);color:#4a1030;}
+  .sticker-btn{background:#fff;border:2px solid #ffb9d6;}
+  .sticker-btn:hover{border-color:#ff4f9a;}
+  .bg-btn{background:#fff;border-color:#ffb9d6;}
+  .bg-btn span{color:#9a5a7d;}
+  .text-input{background:#fff;border-color:#ffb9d6;color:#4a1030;}
+  .empty-tip{background:rgba(255,249,252,.92);color:#c94f8a;border-radius:6px;}
+  .empty-tip small{color:#9a5a7d;}
+  .toast{border-radius:6px;box-shadow:4px 4px 0 rgba(74,16,48,.35);}
+  input[type=range]::-webkit-slider-thumb{border-radius:4px;border-color:#4a1030;}
 </style>
 </head>
 <body>
@@ -211,8 +241,8 @@
 
   <div class="topbar">
     <div class="hello">
-      <h1>黑粉<span class="pink">拼贴台</span> ♡</h1>
-      <p>导入照片，贴上小素材，拼一张只属于你的黑粉小作品。哼哼，都准备好啦。</p>
+      <h1>PIXEL <span class="pink">拼贴台</span> ♡</h1>
+      <p>导入照片，贴上像素小素材，拼一张粉粉的少女拼贴。哼哼，都准备好啦。</p>
     </div>
     <button class="btn ghost-dark" id="undoBtn" type="button" disabled>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
@@ -535,6 +565,14 @@ function drawStarShape(ctx,x,y,r,color){
   ctx.closePath(); ctx.fillStyle=color; ctx.fill(); ctx.restore();
 }
 var BACKGROUNDS = [
+  { id:"pixelpink", name:"像素粉格", draw:function(ctx,W,H){
+      ctx.fillStyle="#fff0f6"; ctx.fillRect(0,0,W,H);
+      var s=60;
+      for(var y=0;y<H/s;y++) for(var x=0;x<W/s;x++){ if((x+y)%2){ctx.fillStyle="rgba(255,185,214,.55)";ctx.fillRect(x*s,y*s,s,s);} }
+      ctx.fillStyle="#ff4f9a";
+      var pts=[[90,120],[780,180],[140,980],[740,1020],[450,90]];
+      pts.forEach(function(pt){ var x=pt[0],y=pt[1]; ctx.fillRect(x,y,18,18);ctx.fillRect(x+36,y,18,18);ctx.fillRect(x-18,y+18,90,18);ctx.fillRect(x,y+36,54,18);ctx.fillRect(x+18,y+54,18,18); });
+  }},
   { id:"pinkcheck", name:"粉格纹", draw:function(ctx,W,H){
       ctx.fillStyle="#fff0f6"; ctx.fillRect(0,0,W,H);
       ctx.fillStyle="rgba(255,126,182,.34)";
@@ -610,7 +648,7 @@ var BG_MAP = {}; BACKGROUNDS.forEach(function(b){ BG_MAP[b.id]=b; });
 
 /* ============================== state ============================== */
 var uid = 1;
-var state = { bg:"pinkcheck", ratio:"3:4", elements:[], selectedId:null };
+var state = { bg:"pixelpink", ratio:"3:4", elements:[], selectedId:null };
 var undoStack = [];
 
 function boardH(){ return RATIOS[state.ratio]; }
